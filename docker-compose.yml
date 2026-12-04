@@ -1,0 +1,27 @@
+services:
+  wazuh-manager:
+    image: wazuh/wazuh-manager:4.9.0
+    hostname: wazuh-manager
+    restart: unless-stopped
+    ports:
+      - "1514:1514"
+      - "1515:1515"
+      - "55000:55000"
+    volumes:
+      - ./wazuh/ossec.conf:/var/ossec/etc/ossec.conf:ro
+      - wazuh-data:/var/ossec/data
+
+  suricata:
+    image: jasonish/suricata:7.0
+    hostname: suricata
+    restart: unless-stopped
+    network_mode: host
+    command: -i eth0 -c /etc/suricata/suricata.yaml
+    volumes:
+      - ./suricata/suricata.yaml:/etc/suricata/suricata.yaml:ro
+      - ./suricata/rules:/var/lib/suricata/rules:ro
+      - suricata-logs:/var/log/suricata
+
+volumes:
+  wazuh-data:
+  suricata-logs:
