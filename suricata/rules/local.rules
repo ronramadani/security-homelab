@@ -1,0 +1,4 @@
+# Lab-only detection stubs — tune before production use.
+alert http any any -> $HOME_NET any (msg:"LAB Suspicious User-Agent sqlmap"; http.user_agent; content:"sqlmap"; nocase; sid:1000001; rev:1;)
+alert http any any -> $HOME_NET any (msg:"LAB Suspicious User-Agent nikto"; http.user_agent; content:"Nikto"; nocase; sid:1000002; rev:1;)
+alert dns any any -> any any (msg:"LAB DNS query for known tunneling pattern"; dns.query; content:".tunnel."; nocase; sid:1000003; rev:1;)
